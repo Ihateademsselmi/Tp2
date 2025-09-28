@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input id="in" type="text">
+    <button id="btn" onclick="ajouter()">Ajouter</button>
+    <ol id="list"></ol>
+    <h3 id="ntachestermines">Les taches terminés: 0 / 0</h3>
+    <button id="btn2" onclick="deleteall()">Delete All</button>
+   
+</body>
+<script>
+    var taches=[]
+    console.log("hello word")
+    function ajouter(){
+        let tache={nom:document.getElementById("in").value,fini:false}
+        taches.push(tache)
+        show()
+    }
+    function supprimer(t) {
+        console.log(getindex(t))
+        taches.splice(getindex(t),1)
+        show()
+        console.log(taches)
+    }
+    function getindex(t){
+        for(let i=0;i<taches.length;i++){
+            if (taches[i].nom==t){return i}
+        }
+    }
+    function complete(t) {
+        taches[getindex(t)].fini=true
+        show()
+    }
+    function show(){
+        let list=document.getElementById("list")
+        list.innerHTML="";
+        let n=0;
+        for(let i=0;i<taches.length;i++){
+            t=taches[i].nom
+            list.innerHTML+=`<li id=${t}> ${t} </li> <button onclick="supprimer('${t}')">supprimer</button> <button onclick="complete('${t}')">Terminer</button>`
+            if(taches[i].fini){
+                let tach=document.getElementById(t)
+                tach.style="text-decoration: line-through"
+                n++;
+            }
+        }
+        let ch=document.getElementById("ntachestermines")
+        ch.innerText=`Les taches terminés: ${n} / ${taches.length} `    }
+        function deleteall(){
+            taches=[];
+            show();
+        }
+</script>
+</html>
